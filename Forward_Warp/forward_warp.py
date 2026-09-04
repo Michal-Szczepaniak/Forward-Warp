@@ -2,7 +2,14 @@ import torch
 from torch.nn import Module, Parameter
 from torch.autograd import Function
 
-import forward_warp_cuda
+try:
+    import forward_warp_cuda
+except ImportError:
+    # Compiled CUDA/HIP extension - needs a CUDA/ROCm toolchain to build.
+    # Not present on a CPU-only machine, and not needed there either: the
+    # forward()/backward() below only touch this when im0.is_cuda, which
+    # can't be true without a working GPU build anyway.
+    forward_warp_cuda = None
 from .python import Forward_Warp_Python
 
 

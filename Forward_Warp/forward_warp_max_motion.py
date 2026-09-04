@@ -2,7 +2,12 @@ import torch
 from torch.nn import Module, Parameter
 from torch.autograd import Function
 
-import forward_warp_cuda
+try:
+    import forward_warp_cuda
+except ImportError:
+    # See forward_warp.py's identical guard - no CUDA/ROCm toolchain on a
+    # CPU-only machine, not needed there either.
+    forward_warp_cuda = None
 from .python import Forward_Warp_Python
 
 
